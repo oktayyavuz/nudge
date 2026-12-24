@@ -1,117 +1,121 @@
 # Nudge
 
-KDE Plasma 6 (Wayland) için ekranın en üstünde, panelin önünde duran küçük, canlı bir hap. Boşken seçtiğin
-bilgiyi gösterir; şarkı, dosya işi, sayaç ya da bildirim gelince büyür. Tıklayınca hızlı ayarlar açılır.
+[Türkçe](README.tr.md)
 
-![Hızlı ayarlar](ekran/1-panel.png)
-![Çalan şarkı](ekran/2-sarki.png)
-![Kaçan bildirimler](ekran/3-bildirimler.png)
-![Biten dosya işi](ekran/4-dosya-isi.png)
-![Ayarlar](ekran/5-ayarlar.png)
+A small, live pill for KDE Plasma 6 (Wayland) that sits at the very top of the screen, in front of the panel. When idle it shows
+the information you choose; it grows when a song, a file job, a timer or a notification comes along. Click it for quick settings.
 
-## Neler yapar
+![Quick settings](ekran/1-panel.png)
+![Now playing](ekran/2-sarki.png)
+![Missed notifications](ekran/3-bildirimler.png)
+![Finished file job](ekran/4-dosya-isi.png)
+![Settings](ekran/5-ayarlar.png)
 
-- **Boştayken:** işlemci, bellek ve sıcaklık; ağ hızı; pil; saat ya da hiçbir şey. Ayardan ya da hapın üstünde tekerleği çevirerek seçilir.
-- **Hızlı ayarlar (tıkla):** ses, ses çıkışı ve parlaklık; Wi-Fi, Bluetooth, rahatsız etme, gece ışığı, uçak kipi; çalan şarkı; pil. Bilgisayarda olmayan donanımın düğmesi görünmez.
-- **Araçlar:** alan ya da tam ekran görüntüsü (dosya rafa düşer), renk seçici (kod panoya kopyalanır), tek sayfalık hızlı not, sayaç ve kronometre.
-- **Şarkı:** değişince kapağı ve adı gösterir. Üzerine gelince sarma, karıştırma, tekrar, ses; birden çok oynatıcı varsa adına tıklayınca sıradakine geçer.
-- **Dosya işleri:** Dolphin, Ark gibi KDE uygulamalarının kopyalama, indirme ve arşiv işleri: yüzde, kalan süre, durdur. Bitince **Aç** ve **Klasörü göster**.
-- **Bildirim:** simge, başlık, metin, eylem düğmeleri. Üzerindeyken kapanmaz. Kaçırdıkların listede durur; tek tek ya da topluca temizlenir. Liste yalnız bellektedir, Nudge kapanınca unutulur.
-- **Çalışma döngüsü:** 25 / 5 ya da 50 / 10 dakika, 4 tur. Sırası gelince kendisi geçer.
-- **Dosya rafı:** dosyayı hapın üstüne bırak, sonra oradan başka pencereye sürükle. Dosyalara dokunmaz, yalnız yollarını bellekte tutar.
-- **Mikrofon, kamera, ekran:** biri kullanıma girince hangi uygulama olduğunu söyler. PipeWire'ın nesne listesini okur, ses ya da görüntü almaz.
-- İki iş birden varsa ikincisi yanda küçük baloncuk olur; tıklarsan öne geçer.
-- Tam ekran uygulamada gizlenir, "Masaüstünü göster"de (Meta+D) görünür kalır. Hapın dışındaki her yer alttaki pencereye ya da panele tıklanır.
+The interface is in Turkish.
 
-## Kurulum
+## What it does
 
-Güncel Arch ya da CachyOS'ta derlenmiş paketle:
+- **Idle:** CPU, memory and temperature; network speed; battery; the clock, or nothing. Choose it in the settings or by scrolling over the pill.
+- **Quick settings (click):** volume, audio output and brightness; Wi-Fi, Bluetooth, do not disturb, night light, airplane mode; the current song; battery. Buttons for hardware you do not have are hidden.
+- **Tools:** area or full-screen screenshot (the file lands on the shelf), colour picker (the code is copied), a single-page quick note, timer and stopwatch.
+- **Music:** shows the cover and title when the song changes. Hover for seeking, shuffle, repeat and volume; with several players, click the name to switch to the next one.
+- **File jobs:** copy, download and archive jobs from KDE apps such as Dolphin and Ark: percentage, time left, stop. When done: **Aç** (open) and **Klasörü göster** (show folder).
+- **Notifications:** icon, title, text, action buttons. They do not close while you hover. Missed ones stay in a list, cleared one by one or all at once. The list is only in memory and is forgotten when Nudge closes.
+- **Work cycle:** 25 / 5 or 50 / 10 minutes, 4 rounds. It moves on by itself.
+- **File shelf:** drop a file on the pill, then drag it from there into another window. It does not touch the files, it only keeps their paths in memory.
+- **Microphone, camera, screen:** when one of them is in use, it tells you which app is using it. It reads PipeWire's object list and captures no audio or video.
+- When two things are going on, the second becomes a small bubble on the side; click it to bring it forward.
+- It hides under full-screen apps and stays visible with "Show Desktop" (Meta+D). Everywhere outside the pill, clicks go to the window or panel underneath.
+
+## Installation
+
+With the prebuilt package, on an up-to-date Arch or CachyOS:
 
 ```sh
 curl -L https://github.com/oktayyavuz/nudge/releases/latest/download/nudge-x86_64.tar.gz | tar xz
 ./nudge/kur.sh
 ```
 
-Kaynaktan kurmak için Rust (`cargo`) da gerekir. İkisi de Plasma 6 ister, yönetici yetkisi istemez.
+Building from source also needs Rust (`cargo`). Both need Plasma 6 and neither needs administrator rights.
 
 ```sh
-./kur.sh              # kur
-./kur.sh --otomatik   # kur ve oturum açılınca başlat
+./kur.sh              # install
+./kur.sh --otomatik   # install and start at login
 ```
 
-Sonra menüden **Nudge**'ı ya da `~/.local/bin/nudge` komutunu aç.
+Then open **Nudge** from the menu or run `~/.local/bin/nudge`.
 
-Kurulum, Plasma'ya **Nudge köprüsü** adlı görünmez bir eklenti de koyar. Bir dosya işini yalnız plasmashell
-durdurabildiği için "durdur" düğmesi buna bağlıdır; oturumu bir kez kapatıp açınca etkinleşir.
-İstemezsen `./kur.sh --koprusuz` de; düğme görünmez, gerisi çalışır.
+The installer also adds an invisible Plasma add-on called **Nudge köprüsü** (Nudge bridge). Only plasmashell can stop a file job,
+so the stop button depends on it; it becomes active after you log out and back in once.
+If you do not want it, use `./kur.sh --koprusuz`: the button is hidden and everything else works.
 
-Güncellemek için aynı komutu yeniden çalıştır; ayarların ve notun kalır, açık olan Nudge kendiliğinden yeni sürüme geçer.
+To update, run the same command again; your settings and note are kept, and a running Nudge switches to the new version by itself.
 
-## Kullanım ve ayarlar
+## Usage and settings
 
-Sağ tık (ya da paneldeki dişli) ayarları açar: konum, boş hal, nelerin görüneceği, panelin bölümleri, sayaç sesi, hareketi azaltma.
-Hapı basılı tutup yana sürükleyerek taşıyabilirsin. Üstteki panelin önünde değil altında dursun istersen: Ayarlar > Konum.
-Ayarlar `~/.config/nudgerc`, hızlı not `~/.local/share/nudge/not.txt` dosyasındadır.
+Right-click (or the gear in the panel) opens the settings: position, idle display, what is shown, panel sections, timer sound, reduced motion.
+Hold the pill and drag it sideways to move it. If you want it behind the top panel instead of in front: Ayarlar > Konum (Settings > Position).
+Settings are in `~/.config/nudgerc`, the quick note in `~/.local/share/nudge/not.txt`.
 
 ```sh
-nudge merkez         # hızlı ayarlar
-nudge gecmis         # kaçan bildirimler
-nudge not            # hızlı not
-nudge goruntu alan   # alan görüntüsü ("nudge goruntu": tam ekran)
-nudge renk           # ekrandan renk al
-nudge kronometre
-nudge sayac 12       # 12 dakikalık sayaç
-nudge sayac-iptal
-nudge dongu 25 5     # çalışma ve mola döngüsü
-nudge menu           # sayaç kurma ekranı
-nudge ac             # haptakini büyüt, klavyeyle kullan
-nudge ayarlar
-nudge kapat
+nudge merkez         # quick settings
+nudge gecmis         # missed notifications
+nudge not            # quick note
+nudge goruntu alan   # area screenshot ("nudge goruntu": full screen)
+nudge renk           # pick a colour from the screen
+nudge kronometre     # stopwatch
+nudge sayac 12       # 12-minute timer
+nudge sayac-iptal    # cancel the timer
+nudge dongu 25 5     # work and break cycle
+nudge menu           # timer setup
+nudge ac             # expand the current item and use it with the keyboard
+nudge ayarlar        # settings
+nudge kapat          # quit
 ```
 
-Bu komutları Sistem Ayarları > Kısayollar'dan bir tuşa bağlayabilirsin. Böyle açılınca klavye Nudge'a geçer: ok tuşları ya da Tab ile
-dolaş, Enter ile seç, `+` / `-` ile değeri değiştir, Esc ile kapat. Kapanınca klavye önceki pencereye döner.
+You can bind these to keys in System Settings > Shortcuts. Opened this way, Nudge takes the keyboard: move with the arrow keys or Tab,
+choose with Enter, change values with `+` / `-`, close with Esc. When it closes, the keyboard returns to the previous window.
 
-### Plasma'nın baloncuklarını gizle
+### Hiding Plasma's popups
 
-Bildirimler ve ses göstergesi normalde hem Plasma'da hem hapta görünür. Bu seçenek (başta kapalı) Plasma'dakileri susturur:
+Notifications and the volume indicator normally appear both in Plasma and in the pill. This option (off by default) silences the Plasma ones:
 
-- **Bildirimler:** Nudge açıkken Plasma "Rahatsız etme"ye alınır; bildirimler hapta görünür, geçmişe de düşer. Ayar dosyası değişmez,
-  istek Nudge'ın bağlantısına bağlıdır; Nudge kapanınca ya da çökünce kendiliğinden kalkar. Plasma o zaman
-  "şu kadar bildirim alındı" diye bir özet gösterebilir.
-- **Acil bildirimler** Plasma'da da görünmeye devam eder. Plasma'da acil bildirimleri "Rahatsız etme"de kapattıysan
-  kaybolmasınlar diye bildirimlere hiç dokunulmaz, yalnız ses göstergesi gizlenir.
-- **Ses, parlaklık ve benzeri göstergeler:** `~/.config/plasmarc` içinde `[OSD] Enabled=false` yazılır. Eski değer
-  `~/.local/state/nudge/plasma-gostergesi` dosyasında saklanır; seçenek kapanınca, Nudge kapanınca, çökmüşse sonraki açılışta
-  ve `kaldir.sh`'de geri konur. Elle geri almak için: `nudge baloncuklari-geri-ver`. Bu gösterge tam ekranda da hapta kısaca görünür.
-- Bildirim menüsünden "Rahatsız etme"yi kapatırsan Nudge buna uyar ve seçeneği kapatır. Gerçekten susmasını istiyorsan bir kez daha aç.
+- **Notifications:** while Nudge is running, Plasma is put into "Do Not Disturb"; notifications appear in the pill and still go into the history. No settings file
+  is changed. The request is tied to Nudge's connection, so it ends by itself when Nudge closes or crashes. Plasma may then show
+  a summary of how many notifications it received.
+- **Critical notifications** still appear in Plasma. If you turned critical notifications off in Plasma's "Do Not Disturb",
+  notifications are left alone so that none get lost, and only the volume indicator is hidden.
+- **Volume, brightness and similar indicators:** `[OSD] Enabled=false` is written to `~/.config/plasmarc`. The old value is kept in
+  `~/.local/state/nudge/plasma-gostergesi` and restored when you turn the option off, when Nudge closes, at the next start after a crash,
+  and by `kaldir.sh`. To restore it by hand: `nudge baloncuklari-geri-ver`. This indicator also shows briefly in the pill in full screen.
+- If you turn "Do Not Disturb" off from the notification menu, Nudge follows and turns the option off. If you really want silence, turn it on once more.
 
-## Kaldırma
+## Uninstalling
 
 ```sh
-./kaldir.sh             # --ayarlar eklersen ayar dosyasını da siler
+./kaldir.sh             # add --ayarlar to delete the settings file too
 ```
 
-Hızlı notun silinmez; yeri sonda yazılır.
+Your quick note is not deleted; its location is printed at the end.
 
-## Bilinen sınırlar
+## Known limits
 
-- Takvimdeki sıradaki etkinlik gösterilmez: Plasma bunu yalnız KDE PIM kuruluysa yerelden verir.
-- Gece ışığı hiç kurulmamışsa düğme Sistem Ayarları'nın ilgili sayfasını açar.
-- Parlaklık yalnız Plasma'nın ayarlayabildiği ekranlarda çıkar.
-- Ekran görüntüsü için Spectacle gerekir; sonuç `Resimler/Ekran Görüntüleri` klasörüne kaydedilir.
-- KWin "Masaüstünü göster"de yalnız panel türündeki pencereleri açık bıraktığı için hap kendini panel olarak tanıtır; ekranda yer ayırmaz.
-- Plasma'nın baloncukları gizliyken ses simgesinin üstünde tekerleği çevirmek (kısayol tuşları değil) plasmashell'in kendi içinde kalabilir; o zaman gösterge ne Plasma'da ne hapta çıkar (denenmedi).
-- Kamerayı PipeWire yerine doğrudan `/dev/video*` üzerinden açan programlar görünmez.
-- Raf yalnız yerel dosyaları alır; ağ adresi ya da metin bırakılamaz.
-- Tarayıcı indirmeleri ancak Plasma tarayıcı tümleştirmesi kuruluysa görünür; ilerlemesini Plasma'ya bildirmeyen program görünmez.
-- Ekolayzer süstür, sesi dinlemez.
-- Kesirli ekran ölçeğinde (1,25 gibi) köşelerin pürüzsüz çizilmesi için Qt 6.11 ya da yenisi gerekir.
-- KDE'nin özel QML modüllerini kullanır; büyük bir Plasma güncellemesi uyarlama gerektirebilir.
+- The next calendar event is not shown: Plasma only provides it locally when KDE PIM is installed.
+- If night light was never set up, the button opens the relevant System Settings page.
+- Brightness appears only for screens Plasma can control.
+- Screenshots need Spectacle and are saved to the `Resimler/Ekran Görüntüleri` folder.
+- In "Show Desktop", KWin keeps only panel-type windows visible, so the pill presents itself as a panel; it reserves no screen space.
+- With Plasma's popups hidden, scrolling over the volume icon (not the shortcut keys) may stay inside plasmashell; in that case the indicator appears neither in Plasma nor in the pill (untested).
+- Programs that open the camera directly through `/dev/video*` instead of PipeWire are not seen.
+- The shelf accepts local files only, not web addresses or text.
+- Browser downloads appear only with Plasma's browser integration installed; programs that do not report progress to Plasma are not shown.
+- The equaliser is decoration and does not listen to the sound.
+- With fractional scaling (such as 1.25), smooth corners need Qt 6.11 or newer.
+- It uses KDE's private QML modules, so a major Plasma update may require changes.
 
-## Geliştirme
+## Development
 
-`arayuz/` QML arayüzü, `yardimci/` Rust başlatıcı ve D-Bus dinleyicisi, `kopru/` Plasma eklentisi.
-Testler: `testler/calistir.sh`. Meta+D ve tam ekran davranışı, görünmez ayrı bir KWin oturumunda: `testler/gorunurluk.sh <derlenmiş nudge>`
+`arayuz/` QML interface, `yardimci/` Rust launcher and D-Bus listener, `kopru/` Plasma add-on.
+Tests: `testler/calistir.sh`. Meta+D and full-screen behaviour, in a separate invisible KWin session: `testler/gorunurluk.sh <built nudge>`
 
-Lisans: GPL-3.0-or-later. Onest yazı tipi SIL OFL 1.1 (`arayuz/yazi/OFL-Onest.txt`), simgeler Phosphor Icons, MIT (`arayuz/SIMGELER-LISANS.txt`).
+License: GPL-3.0-or-later. Font: Onest, SIL OFL 1.1 (`arayuz/yazi/OFL-Onest.txt`); icons: Phosphor Icons, MIT (`arayuz/SIMGELER-LISANS.txt`).
