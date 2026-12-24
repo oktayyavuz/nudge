@@ -1,0 +1,4 @@
+module Nudge
+singleton Ayar 1.0 Ayar.qml
+singleton Tema 1.0 Tema.qml
+singleton Dokunma 1.0 Dokunma.qml
