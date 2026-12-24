@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "io.github.oktayyavuz.nudge.kopru",
+        "Name": "Nudge köprüsü",
+        "Description": "Nudge'daki durdur düğmesini Plasma'nın dosya işlerine bağlar. Görünmez.",
+        "Icon": "nudge",
+        "Category": "System Information",
+        "EnabledByDefault": true,
+        "License": "GPL-3.0-or-later",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationArea": "true",
+    "X-Plasma-NotificationAreaCategory": "SystemServices"
+}
